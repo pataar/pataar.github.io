@@ -10,12 +10,12 @@
 	},
 	"dependencies": {
 		"@astrojs/markdown-satteri": "^0.4.10",
-		"@astrojs/sitemap": "3.7.6",
+		"@astrojs/sitemap": "3.7.7",
 		"@fontsource-variable/jetbrains-mono": "^5.3.0",
 		"@iconify-json/lucide": "^1.2.160",
 		"@iconify-json/simple-icons": "^1.2.104",
 		"@tailwindcss/vite": "^4.3.5",
-		"astro": "7.4.13",
+		"astro": "7.4.14",
 		"astro-icon": "^1.2.0",
 		"tailwindcss": "^4.3.5"
 	},
