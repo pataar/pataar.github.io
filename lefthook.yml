@@ -1,7 +1,7 @@
 pre-commit:
   commands:
     format:
-      glob: "*.{cjs,js,json,jsonc,md,mjs,ts,yaml,yml}"
+      glob: "*.{astro,cjs,js,json,jsonc,md,mjs,ts,yaml,yml}"
       run: bun oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
     lint:

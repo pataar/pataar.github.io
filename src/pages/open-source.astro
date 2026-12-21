@@ -65,7 +65,8 @@ const barCharts = [
 
 <Layout
 	title="Open source"
-	description="Open source contributions by Pieter Willekens: stats and a stream of pull requests to other people's projects.">
+	description="Open source contributions by Pieter Willekens: stats and a stream of pull requests to other people's projects."
+>
 	<PageHeader title="Open source">
 		Fixing things upstream instead of working around them. My pull requests to other people's projects; my own live in
 		<a href="/projects/">projects.md</a>.
@@ -73,102 +74,106 @@ const barCharts = [
 
 	<div class="panel mt-10 text-sm">
 		<div>
-			<span aria-hidden="true" class="select-none text-comment">$ </span>
+			<span aria-hidden="true" class="select-none text-comment">
+				${" "}
+			</span>
 			<code class="text-green">gh pr stats --author pataar --since {firstYear}</code>
 		</div>
 
 		<dl class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-			{
-				stats.map(stat => (
-					<div class="flex flex-col-reverse rounded border border-edge bg-bg px-4 py-3">
-						<dt class="text-xs text-comment">{stat.label}</dt>
-						<dd class:list={["text-2xl font-bold tabular-nums", stat.color]}>{stat.value}</dd>
-					</div>
-				))
-			}
+			{stats.map(stat => (
+				<div class="flex flex-col-reverse rounded border border-edge bg-bg px-4 py-3">
+					<dt class="text-xs text-comment">{stat.label}</dt>
+					<dd class:list={["text-2xl font-bold tabular-nums", stat.color]}>{stat.value}</dd>
+				</div>
+			))}
 		</dl>
 
 		<div class="mt-6 grid gap-6 md:grid-cols-2">
-			{
-				barCharts.map(chart => (
-					<section>
-						<h2 class="mb-2 text-comment">
-							<span aria-hidden="true" class="select-none"># </span>
-							{chart.title}
-						</h2>
-						<ul class="grid grid-cols-[fit-content(55%)_1fr_auto] items-center gap-x-3 gap-y-1.5">
-							{chart.rows.map(row => (
-								<li class="col-span-full grid grid-cols-subgrid items-center">
-									<span class="truncate text-fg-muted" title={row.label}>
-										{row.label}
-									</span>
-									<span
-										role="img"
-										aria-label={`${row.label}: ${summarize(row.counts)}`}
-										title={summarize(row.counts)}
-										class="flex h-2.5 overflow-hidden rounded-sm bg-bg-highlight">
-										{order.map(status => (
-											<span
-												class={statuses[status].bar}
-												style={`width: ${(row.counts[status] / chart.max) * 100}%`}
-											/>
-										))}
-									</span>
-									<span class="text-right tabular-nums text-comment">{row.total}</span>
-								</li>
-							))}
-						</ul>
-					</section>
-				))
-			}
+			{barCharts.map(chart => (
+				<section>
+					<h2 class="mb-2 text-comment">
+						<span aria-hidden="true" class="select-none">
+							#{" "}
+						</span>
+						{chart.title}
+					</h2>
+					<ul class="grid grid-cols-[fit-content(55%)_1fr_auto] items-center gap-x-3 gap-y-1.5">
+						{chart.rows.map(row => (
+							<li class="col-span-full grid grid-cols-subgrid items-center">
+								<span class="truncate text-fg-muted" title={row.label}>
+									{row.label}
+								</span>
+								<span
+									role="img"
+									aria-label={`${row.label}: ${summarize(row.counts)}`}
+									title={summarize(row.counts)}
+									class="flex h-2.5 overflow-hidden rounded-sm bg-bg-highlight"
+								>
+									{order.map(status => (
+										<span class={statuses[status].bar} style={`width: ${(row.counts[status] / chart.max) * 100}%`} />
+									))}
+								</span>
+								<span class="text-right tabular-nums text-comment">{row.total}</span>
+							</li>
+						))}
+					</ul>
+				</section>
+			))}
 		</div>
 
 		<ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-comment">
-			{
-				order.map(status => (
-					<li class="flex items-center gap-1.5">
-						<span aria-hidden="true" class:list={["h-2 w-2 rounded-sm", statuses[status].bar]} />
-						{status} <span class="tabular-nums">{totals[status]}</span>
-					</li>
-				))
-			}
+			{order.map(status => (
+				<li class="flex items-center gap-1.5">
+					<span aria-hidden="true" class:list={["h-2 w-2 rounded-sm", statuses[status].bar]} />
+					{status} <span class="tabular-nums">{totals[status]}</span>
+				</li>
+			))}
 		</ul>
 	</div>
 
 	<div class="panel mt-6 text-sm">
 		<div>
-			<span aria-hidden="true" class="select-none text-comment">$ </span>
+			<span aria-hidden="true" class="select-none text-comment">
+				${" "}
+			</span>
 			<code class="text-green">gh search prs --author pataar --limit {pullRequests.length}</code>
 		</div>
 
 		<ol class="mt-4 grid gap-x-4 gap-y-3 md:grid-cols-[auto_auto_fit-content(20rem)_1fr] md:gap-y-1.5">
-			{
-				pullRequests.map(({ data }) => (
-					<li class="flex flex-wrap gap-x-3 md:col-span-full md:grid md:grid-cols-subgrid">
-						<time datetime={data.createdAt} class="text-comment">
-							{data.createdAt.slice(0, 10)}
-						</time>
-						<span class:list={["flex items-center gap-1.5 self-start", statuses[data.status].color]}>
-							<Icon name={statuses[data.status].icon} class="h-3.5 w-3.5" />
-							{data.status}
-						</span>
-						<Link href={data.url} class="wrap-anywhere text-magenta">
-							{data.repository}#{data.number}
-						</Link>
-						<span class="w-full min-w-0 text-fg-muted md:w-auto md:truncate" title={data.title}>
-							{data.title}
-						</span>
-					</li>
-				))
-			}
+			{pullRequests.map(({ data }) => (
+				<li class="flex flex-wrap gap-x-3 md:col-span-full md:grid md:grid-cols-subgrid">
+					<time datetime={data.createdAt} class="text-comment">
+						{data.createdAt.slice(0, 10)}
+					</time>
+					<span class:list={["flex items-center gap-1.5 self-start", statuses[data.status].color]}>
+						<Icon name={statuses[data.status].icon} class="h-3.5 w-3.5" />
+						{data.status}
+					</span>
+					<Link href={data.url} class="wrap-anywhere text-magenta">
+						{data.repository}#{data.number}
+					</Link>
+					<span class="w-full min-w-0 text-fg-muted md:w-auto md:truncate" title={data.title}>
+						{data.title}
+					</span>
+				</li>
+			))}
 		</ol>
 
 		<div class="mt-4 text-comment">
-			<span aria-hidden="true" class="select-none">-- </span>
-			<Link href="https://github.com/search?q=author%3Apataar+type%3Apr+-user%3Apataar+-user%3Apostvak-app&type=pullrequests" class="text-comment">
+			<span aria-hidden="true" class="select-none">
+				--{" "}
+			</span>
+			<Link
+				href="https://github.com/search?q=author%3Apataar+type%3Apr+-user%3Apataar+-user%3Apostvak-app&type=pullrequests"
+				class="text-comment"
+			>
 				more on GitHub
 			</Link>
-			<span aria-hidden="true" class="select-none"> --</span>
+			<span aria-hidden="true" class="select-none">
+				{" "}
+				--
+			</span>
 		</div>
 	</div>
 </Layout>

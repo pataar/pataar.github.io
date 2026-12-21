@@ -5,18 +5,17 @@ import Link from "./Link.astro";
 ---
 
 <ul class="flex flex-wrap gap-1">
-	{
-		contacts.map(({ icon, label, rel, url }) => (
-			<li>
-				<Link
-					aria-label={label}
-					title={label}
-					href={url}
-					rel={rel}
-					class="inline-flex h-10 w-10 items-center justify-center text-fg-muted no-underline transition-transform hover:scale-110 hover:text-blue sm:h-8 sm:w-8">
-					<Icon name={icon} class="h-[18px] w-[18px]" />
-				</Link>
-			</li>
-		))
-	}
+	{contacts.map(({ icon, label, rel, url }) => (
+		<li>
+			<Link
+				aria-label={label}
+				title={label}
+				href={url}
+				rel={rel}
+				class="inline-flex h-10 w-10 items-center justify-center text-fg-muted no-underline transition-transform hover:scale-110 hover:text-blue sm:h-8 sm:w-8"
+			>
+				<Icon name={icon} class="h-[18px] w-[18px]" />
+			</Link>
+		</li>
+	))}
 </ul>

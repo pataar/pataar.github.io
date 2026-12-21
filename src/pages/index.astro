@@ -30,7 +30,9 @@ const meCodeStartAt = name.endSeconds + 0.4;
 				<h1 class="text-3xl font-bold text-fg">
 					<TypedName typed={name} />
 				</h1>
-				<p class="mt-2 text-fg-muted"><span class="text-comment select-none">// </span>Dad, developer and drummer.</p>
+				<p class="mt-2 text-fg-muted">
+					<span class="text-comment select-none">// </span>Dad, developer and drummer.
+				</p>
 				<div class="mt-4">
 					<ContactIcons />
 				</div>
@@ -41,11 +43,9 @@ const meCodeStartAt = name.endSeconds + 0.4;
 		</div>
 	</div>
 
-	{
-		sections.map(({ Content, data }) => (
-			<Section title={data.title} command={data.command}>
-				<Content />
-			</Section>
-		))
-	}
+	{sections.map(({ Content, data }) => (
+		<Section title={data.title} command={data.command}>
+			<Content />
+		</Section>
+	))}
 </Layout>
