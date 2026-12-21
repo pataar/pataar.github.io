@@ -10,23 +10,22 @@ const categories = (await getCollection("likes")).toSorted((a, b) => a.data.orde
 
 <Layout
 	title="Things I like to work with"
-	description="The languages, frameworks, and tools I reach for first: TypeScript, React, Laravel, Kubernetes, and more.">
+	description="The languages, frameworks, and tools I reach for first: TypeScript, React, Laravel, Kubernetes, and more."
+>
 	<PageHeader title="Things I like to work with">
 		The languages, frameworks, and tools I reach for first, ordered by preference rather than alphabetically. The daily
 		setup lives in <a href="/uses/">uses.toml</a>.
 	</PageHeader>
 
 	<div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-		{
-			categories.map(category => (
-				<CategoryCard name={category.id}>
-					{category.data.skills.map(skill => (
-						<Skill icon={skill.icon} url={skill.url}>
-							{skill.label}
-						</Skill>
-					))}
-				</CategoryCard>
-			))
-		}
+		{categories.map(category => (
+			<CategoryCard name={category.id}>
+				{category.data.skills.map(skill => (
+					<Skill icon={skill.icon} url={skill.url}>
+						{skill.label}
+					</Skill>
+				))}
+			</CategoryCard>
+		))}
 	</div>
 </Layout>

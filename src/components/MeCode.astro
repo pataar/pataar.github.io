@@ -78,8 +78,7 @@ const typedLines = lines.map((tokens, lineIndex) => {
 		me.ts <span class="text-green">[+]</span>
 	</figcaption>
 	<div class="overflow-x-auto p-4 leading-relaxed">
-		<pre
-			aria-hidden="true"><code>{typedLines.map(line => [
+		<pre aria-hidden="true"><code>{typedLines.map(line => [
 	<span class="line">{line.map(token => <span class={token.class}>{token.chars.map(({ char, fromSeconds, revealSeconds }) => <span class="letter" style={`--from: ${fromSeconds.toFixed(2)}s; --at: ${revealSeconds.toFixed(2)}s`}>{char}</span>)}</span>)}</span>,
 	"\n",
 ])}</code></pre>

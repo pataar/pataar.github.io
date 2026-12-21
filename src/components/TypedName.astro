@@ -11,18 +11,19 @@ const { text, words, endSeconds } = typed;
 
 <span class="sr-only">{text}</span>
 <span aria-hidden="true">
-	{
-		words.map((word, index) => (
-			<>
-				<span class="inline-block">
-					{word.letters.map(({ fromSeconds, letter, revealSeconds }) => (
-						<span class="letter" style={`--from: ${fromSeconds.toFixed(2)}s; --at: ${revealSeconds.toFixed(2)}s`}>
-							{letter}
-						</span>
-					))}
-				</span>
-				{index < words.length - 1 && " "}
-			</>
-		))
-	}<span class="typed-cursor ml-1 select-none text-blue" style={`--at: ${endSeconds.toFixed(2)}s`}>▊</span>
+	{words.map((word, index) => (
+		<>
+			<span class="inline-block">
+				{word.letters.map(({ fromSeconds, letter, revealSeconds }) => (
+					<span class="letter" style={`--from: ${fromSeconds.toFixed(2)}s; --at: ${revealSeconds.toFixed(2)}s`}>
+						{letter}
+					</span>
+				))}
+			</span>
+			{index < words.length - 1 && " "}
+		</>
+	))}
+	<span class="typed-cursor ml-1 select-none text-blue" style={`--at: ${endSeconds.toFixed(2)}s`}>
+		▊
+	</span>
 </span>

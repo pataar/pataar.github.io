@@ -9,4 +9,6 @@ const isExternal = href.startsWith("http");
 const mergedRel = [isExternal ? "noreferrer" : undefined, rel].filter(Boolean).join(" ") || undefined;
 ---
 
-<a href={href} target={isExternal ? "_blank" : undefined} rel={mergedRel} {...rest}><slot /></a>
+<a href={href} target={isExternal ? "_blank" : undefined} rel={mergedRel} {...rest}>
+	<slot />
+</a>
